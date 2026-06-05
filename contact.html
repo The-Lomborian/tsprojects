@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS Projects | Contact Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        nav {
+            background: #0f171e;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #1a73e8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #1a73e8;
+        }
+
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #bdc3c7;
+        }
+
+        .contact-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #0f171e;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h3 {
+            font-size: 1.2rem;
+            color: #1a73e8;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: #555;
+        }
+
+        .contact-form h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #0f171e;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        button {
+            background: #1a73e8;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #0a0f14;
+            color: #7f8c8d;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+        }
+
+        .social-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .social-btn {
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .facebook {
+            background: #1877F2;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links a {
+                margin: 0 0.8rem;
+            }
+            .contact-section {
+                grid-template-columns: 1fr;
+                padding: 40px 5%;
+                gap: 2rem;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .logo img {
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <img src="tsproject-removebg-preview.png" alt="TS Projects">
+        </div>
+        <div class="nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./services.html">Services</a>
+            <a href="./about.html">About</a>
+            <a href="./contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>Get a free quote or schedule a security assessment</p>
+    </section>
+
+    <div class="contact-section">
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <div class="info-item">
+                <h3>Phone</h3>
+                <p>076 446 1650</p>
+            </div>
+            <div class="info-item">
+                <h3>Email</h3>
+                <p>info@tsprojects.co.za</p>
+            </div>
+            <div class="info-item">
+                <h3>Address</h3>
+                <p>1266 Block NN Nyimpi Street, Soshanguve, Pretoria</p>
+            </div>
+            <div class="info-item">
+                <h3>Business Hours</h3>
+                <p>Mon-Fri: 8am-5pm | Sat: 9am-1pm | Sun: Closed</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>Request a Quote</h2>
+            <form id="quoteForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Required</label>
+                    <select id="service" name="service">
+                        <option value="">Select a service</option>
+                        <option value="cctv">CCTV Cameras</option>
+                        <option value="alarm">Alarm Systems</option>
+                        <option value="fencing">Electric Fencing</option>
+                        <option value="gates">Security Gates</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Tell us about your security needs..."></textarea>
+                </div>
+                <button type="submit">Send Request</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>TS Projects (PTY) Ltd | Youth-Owned Security Specialists</p>
+        <p>1266 Block NN Nyimpi Street, Soshanguve, Pretoria | Tel: 076 446 1650 | Email: info@tsprojects.co.za</p>
+    </footer>
+
+    <div class="social-float">
+        <a href="https://wa.me/27764461650" target="_blank" class="social-btn whatsapp">WhatsApp</a>
+        <a href="https://facebook.com/tsprojects" target="_blank" class="social-btn facebook">Facebook</a>
+    </div>
+
+    <script>
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var name = document.getElementById('name').value;
+            var phone = document.getElementById('phone').value;
+            var email = document.getElementById('email').value;
+            var service = document.getElementById('service').value;
+            var message = document.getElementById('message').value;
+            
+            var serviceText = service ? document.getElementById('service').options[document.getElementById('service').selectedIndex].text : 'Not specified';
+            
+            var whatsappMsg = "Quote Request:%0A%0AName: " + name + "%0APhone: " + phone + "%0AEmail: " + email + "%0AService: " + serviceText + "%0AMessage: " + message;
+            
+            window.open('https://wa.me/27764461650?text=' + whatsappMsg, '_blank');
+        });
+    </script>
+</body>
+</html>
